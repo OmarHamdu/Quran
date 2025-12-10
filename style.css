@@ -1,0 +1,133 @@
+:root {
+    --primary-color: #2e7d32; /* لون أخضر إسلامي */
+    --secondary-color: #e8f5e9;
+    --accent-color: #ffca28;
+    --text-color: #333;
+    --bg-color: #f4f4f9;
+}
+
+body {
+    font-family: 'Tajawal', sans-serif;
+    background-color: var(--bg-color);
+    margin: 0;
+    padding: 0;
+    color: var(--text-color);
+}
+
+header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.progress-container {
+    margin-top: 10px;
+    font-size: 0.9em;
+}
+
+.progress-bar {
+    background-color: rgba(255,255,255,0.3);
+    height: 10px;
+    border-radius: 5px;
+    margin: 5px auto;
+    width: 80%;
+    overflow: hidden;
+}
+
+.fill {
+    height: 100%;
+    background-color: var(--accent-color);
+    width: 0%;
+    transition: width 0.3s ease;
+}
+
+/* Tabs Styling */
+.tabs {
+    display: flex;
+    justify-content: center;
+    background: white;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 15px;
+    border: none;
+    background: white;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1.1em;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.3s;
+}
+
+.tab-btn.active {
+    border-bottom-color: var(--primary-color);
+    color: var(--primary-color);
+    font-weight: bold;
+    background-color: var(--secondary-color);
+}
+
+/* Grid Content Styling */
+#content-area {
+    padding: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 15px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.card {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s;
+    border: 2px solid transparent;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.card h3 {
+    margin: 0 0 10px 0;
+    font-size: 1.1em;
+}
+
+.status {
+    font-size: 0.8em;
+    color: #888;
+}
+
+/* تنسيق العنصر المحفوظ */
+.card.completed {
+    background-color: var(--secondary-color);
+    border-color: var(--primary-color);
+}
+
+.card.completed .status {
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+.card.completed::after {
+    content: '✔ تم الحفظ';
+    display: block;
+    margin-top: 5px;
+    color: var(--primary-color);
+}
+ 
